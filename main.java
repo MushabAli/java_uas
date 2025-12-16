@@ -1,4 +1,9 @@
 // Kelas Node untuk Binary Search Tree (BST)
+
+import java.security.interfaces.DSAKey;
+import java.util.LinkedList;
+import java.util.Queue;
+
 class Node {
     Bentuk data;
     Node left;
@@ -77,8 +82,47 @@ class BinaryTree {
             inorderTraversal(node.right);
         }
     }
+
+
+//Breadth-first search
+public void BFS(){
+    if (root == null){
+        System.out.println("Tree kosong.");
+        return;
+    }
+    System.out.println("=== Breadth-Firts Search (BFS) ===");
+    Queue<Node> queue = new LinkedList<>();
+    queue.add(root);
+    while (!queue.isEmpty()){
+        Node current = queue.poll();
+        System.err.println(
+            "Nama: " + current.data.nama +
+            ", Dimensi: " + current.data.dimensi +
+            ", Luas: " + current.data.HitungLuas()
+        );
+        if (current.left != null){
+            queue.add(current.left);
+        }
+        if (current.right != null){
+            queue.add(current.right);
+        }
+    }
 }
 
+//Depth-First Search
+public void DFS(Node node){
+    if (node == null){
+        return;
+    }
+    System.err.println(
+        "Nama: " + node.data.nama +
+        ", Dimensi: " + node.data.dimensi +
+        ", Luas: " + node.data.HitungLuas()
+    );
+    DFS(node.left);
+    DFS(node.right);
+    }
+}
 // Kelas utama untuk demo
 public class main {
 
@@ -114,5 +158,14 @@ public class main {
         System.out.println("--- Hasil Inorder Traversal (Urut Alfabetis) ---");
         bst.inorderTraversal(bst.root);
         System.out.println("--------------------------------------------------");
+
+        //BFS
+        bst.BFS();
+        System.err.println("-----------------------------------------");
+
+        //DFS
+        System.err.println("=== Depth-First Search (DFS - Preorder) ===");
+        bst.DFS(bst.root);
+        System.err.println("-----------------------------------------");
     }
 }
